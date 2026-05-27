@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"d:\\\\Personnel\\\\ETUDES BIBLIQUE\\\\1-samuel-quiz\")",
+      "Bash(mkdir -p \"d:\\\\Personnel\\\\ETUDES BIBLIQUE\\\\1-samuel-quiz\\\\app\\\\components\" \"d:\\\\Personnel\\\\ETUDES BIBLIQUE\\\\1-samuel-quiz\\\\app\\\\data\")"
+    ],
+    "additionalDirectories": [
+      "d:\\Personnel\\ETUDES BIBLIQUE\\1-samuel-quiz\\app"
+    ]
+  }
+}
