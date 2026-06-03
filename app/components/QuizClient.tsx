@@ -3,6 +3,62 @@
 import { useState, useMemo, useCallback } from 'react'
 import { ALL_QUESTIONS, CATEGORIES } from '@/app/data/questions-prod'
 
+const PASSWORD = 'ELISHAMOURS'
+
+function PasswordGate({ onUnlock }: { onUnlock: () => void }) {
+  const [value, setValue]   = useState('')
+  const [error, setError]   = useState(false)
+
+  const submit = () => {
+    if (value.trim().toUpperCase() === PASSWORD) {
+      onUnlock()
+    } else {
+      setError(true)
+      setValue('')
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <div className="w-full max-w-sm bg-white rounded-3xl border border-gray-100 shadow-sm p-8 flex flex-col items-center gap-6">
+        <span className="text-5xl leading-none" aria-hidden>📖</span>
+        <div className="text-center">
+          <h1 className="text-lg font-semibold text-gray-900">Quiz – 1 Samuel</h1>
+          <p className="text-sm text-gray-400 mt-1">Entrez le mot de passe pour accéder</p>
+        </div>
+
+        <div className="w-full flex flex-col gap-3">
+          <input
+            type="password"
+            value={value}
+            onChange={e => { setValue(e.target.value); setError(false) }}
+            onKeyDown={e => e.key === 'Enter' && submit()}
+            placeholder="Mot de passe"
+            autoFocus
+            className={`w-full rounded-2xl border px-4 py-3 text-base text-center tracking-widest
+              text-gray-900 placeholder-gray-400 shadow-sm outline-none transition-colors
+              focus:ring-2 focus:ring-emerald-100
+              ${error
+                ? 'border-red-300 focus:border-red-400'
+                : 'border-gray-200 focus:border-emerald-400'
+              }`}
+          />
+          {error && (
+            <p className="text-xs text-red-500 text-center">Mot de passe incorrect</p>
+          )}
+          <button
+            onClick={submit}
+            className="w-full rounded-2xl bg-emerald-500 py-3.5 text-sm font-semibold text-white
+              shadow-sm active:bg-emerald-700 transition-colors"
+          >
+            Accéder
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const PER_PAGE = 10
 
 const CAT_COLORS: Record<string, string> = {
@@ -21,6 +77,7 @@ const CAT_COLORS: Record<string, string> = {
 
 
 export default function QuizClient() {
+  const [unlocked, setUnlocked]       = useState(false)
   const [search, setSearch]           = useState('')
   const [selectedCat, setSelectedCat] = useState('')
   const [page, setPage]               = useState(0)
@@ -70,6 +127,8 @@ export default function QuizClient() {
 
   const progress        = Math.round((revealed.size / ALL_QUESTIONS.length) * 100)
   const pageAllRevealed = pageItems.length > 0 && pageItems.every(item => revealed.has(ALL_QUESTIONS.indexOf(item)))
+
+  if (!unlocked) return <PasswordGate onUnlock={() => setUnlocked(true)} />
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
