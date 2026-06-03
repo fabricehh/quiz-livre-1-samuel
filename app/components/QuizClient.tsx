@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback } from 'react'
-import { ALL_QUESTIONS, CATEGORIES } from '@/app/data/questions'
+import { ALL_QUESTIONS, CATEGORIES } from '@/app/data/questions-prod'
 
 const PER_PAGE = 10
 
@@ -16,6 +16,7 @@ const CAT_COLORS: Record<string, string> = {
   "Batailles & guerres":     "bg-red-100 text-red-700",
   "Objets sacrés":           "bg-yellow-100 text-yellow-700",
   "Faits précis":            "bg-green-100 text-green-700",
+  "Verset d'or":             "bg-indigo-100 text-indigo-700",
 }
 
 

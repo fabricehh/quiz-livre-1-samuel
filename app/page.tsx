@@ -1,5 +1,5 @@
-import QuizClient from "@/app/components/QuizClient";
+import QuizClientNoSSR from '@/app/components/QuizClientNoSSR'
 
 export default function Home() {
-  return <QuizClient />;
+  return <QuizClientNoSSR />
 }
