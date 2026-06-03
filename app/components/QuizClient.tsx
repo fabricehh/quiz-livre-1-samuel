@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useMemo, useCallback } from 'react'
-import { ALL_QUESTIONS, CATEGORIES } from '@/app/data/questions1'
+import { ALL_QUESTIONS, CATEGORIES } from '@/app/data/questions'
 
 const PER_PAGE = 10
 
